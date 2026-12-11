@@ -1,0 +1,20 @@
+.crane-intro{height:250svh;position:relative;background:#060a10}
+.crane-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.crane-bg{position:absolute;inset:0;z-index:0}
+.crane-img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 30%;will-change:transform,opacity}
+.crane-img--far{opacity:.6;transform:scale(1.08)}
+.crane-img--near{opacity:1}
+.crane-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(6,10,16,.88) 0%,rgba(6,10,16,.35) 40%,rgba(6,10,16,.18) 60%,rgba(6,10,16,.55) 100%);pointer-events:none}
+.crane-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px}
+.crane-kicker{display:block;font:600 clamp(11px,1.1vw,15px) var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:clamp(12px,2vh,28px);opacity:0;transform:translateY(12px)}
+.crane-title{font:400 clamp(52px,8.5vw,130px)/1.02 var(--head);margin:0;letter-spacing:-.01em;opacity:0;transform:translateY(20px)}
+.crane-sub{font:600 clamp(12px,1.1vw,16px) var(--mono);color:#b4d6df;margin:clamp(14px,2.5vh,32px) 0 0;line-height:1.6;opacity:0;transform:translateY(12px)}
+.crane-scroll-hint{position:absolute;bottom:clamp(24px,4vh,48px);left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:#b4d6df;font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:0}
+.crane-dot{animation:crane-bounce 1.6s ease-in-out infinite}
+@keyframes crane-bounce{0%,100%{cy:8}50%{cy:18}}
+.crane-curtain{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(to bottom,transparent,#0a1318 40%);z-index:4}
+.crane-intro+.opening{background:#0a1318}
+[data-mode="executive"] .crane-intro{display:none}
+[data-mode="executive"] .crane-intro+.opening{background:transparent}
+@media(prefers-reduced-motion:reduce){.crane-intro{display:none}}
+@media(max-width:760px){.crane-img{object-position:center 25%}.crane-title{font-size:clamp(44px,13vw,80px)}}
